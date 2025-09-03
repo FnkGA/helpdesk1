@@ -23,6 +23,7 @@ services:
       # Cria um "volume" para persistir os dados do banco de dados.
       # Se você parar e reiniciar os contêineres, os dados não serão perdidos.
       - mysql-data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
 
   # 2. O serviço do nosso backend Node.js
   backend:
